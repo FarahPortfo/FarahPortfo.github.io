@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farah Walha portfolio</title>
+<meta name="description" content="Farah Walha: Master's student in Internal Audit and IT Audit & Security, with experience in IT governance, accounting, team leadership and international youth projects.">
+<meta name="claude:search" content="A personal portfolio website for an audit and IT governance student. Visitors read a profile, key figures, a filterable timeline of internships, leadership roles, events and international programmes, academic work, a filterable certificate gallery with a full-size viewer, and languages. Deep sea-blue bands with coral accents and an illustrated audit report hero. Also called an online CV or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071c2b);
+--ink:light-dark(#10212e,#e8f1f6);
+--soft:light-dark(#4a5d6b,#a9bfcc);
+--sea:light-dark(#0b4f6c,#0b3a52);
+--sea2:light-dark(#e6f1f6,#0d2a3d);
+--coral:#ff5a4e;
+--sun:#ffc94a;
+--line:light-dark(#d6e3ea,#1d3b50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}
+h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--sun)}
+.hero{background:var(--sea);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{color:var(--sun);font-weight:600;margin-bottom:14px;font-size:18px}
+.hero p{color:#d9e9f1}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mail{font-size:15px;color:#bcd6e3;margin-top:10px}
+svg.art{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}svg.art{max-width:460px;margin:0 auto}}
+.stats{background:var(--sea2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:clamp(36px,5vw,52px);color:var(--coral);line-height:1}
+.stat span{color:var(--soft);font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 26px}
+.chips button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--sea);background:transparent;color:var(--ink);cursor:pointer}
+:root[data-theme=dark] .chips button{border-color:#4f8fae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button{border-color:#4f8fae}}
+.chips button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+.tl>li{position:relative;padding:0 0 28px 26px}
+.tl>li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:4px solid var(--coral)}
+.tl>li[data-k=audit]::before{border-color:var(--sea)}
+:root[data-theme=dark] .tl>li[data-k=audit]::before{border-color:#5fb0d6}
+.tl .when{font-weight:600;color:var(--soft);font-size:15px}
+.tl .org{color:var(--soft);margin:2px 0 6px}
+.tl ul{margin:0;padding-left:20px}
+.tl .kpi{display:inline-block;margin-top:6px;background:var(--sea2);border-radius:6px;padding:2px 10px;font-weight:600;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--bg)}
+.card h3{margin-bottom:8px}
+.mods{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mods span{background:var(--sea2);border-radius:6px;padding:3px 10px;font-size:15px}
+.alt{background:var(--sea2)}
+.world{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.trip{background:var(--sea);color:#fff;border-radius:14px;padding:22px}
+.trip .c{font-family:Archivo,sans-serif;font-size:26px;font-weight:800}
+.trip .d{color:var(--sun);font-weight:600;font-size:15px}
+.trip p{color:#d9e9f1;margin:8px 0 0}
+.chead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.count{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;color:#fff;background:var(--coral);border-radius:999px;padding:2px 14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.cc{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cc:hover,.cc:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(11,79,108,.45)}
+.cc:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.cc[disabled]{cursor:default}
+.cc[disabled]:hover{transform:none;box-shadow:none}
+.frame{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#0b4f6c,#167a9e);display:grid;place-items:center;padding:18px;overflow:hidden}
+.frame::after{content:"";position:absolute;inset:auto -30% -55% auto;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.08)}
+.frame img{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.35);background:#fff;transform:rotate(-1.5deg);transition:transform .25s}
+.cc:hover .frame img{transform:rotate(0) scale(1.03)}
+.frame.ph{background:linear-gradient(135deg,var(--sea2),light-dark(#cfe4ee,#16405a))}
+.frame.ph svg{width:72px;height:72px;position:relative;z-index:1}
+.frame.ph .st{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-weight:600;font-size:14px;color:var(--soft);z-index:1}
+.badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.95);color:#0b4f6c;font-weight:600;font-size:13px;border-radius:999px;padding:3px 11px}
+.meta{padding:16px 18px 18px;display:grid;gap:4px}
+.meta .d{color:var(--coral);font-weight:600;font-size:14px}
+.meta b{font-family:Archivo,sans-serif;font-size:17px;line-height:1.25}
+.meta .i{color:var(--soft);font-size:15px}
+dialog#lb{width:min(1100px,94vw);max-height:92vh;border:0;border-radius:18px;padding:0;background:#0a1e2b;color:#fff;overflow:hidden}
+dialog#lb::backdrop{background:rgba(4,16,24,.8);backdrop-filter:blur(3px)}
+.lbbar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 18px}
+.lbbar span{display:block;color:#a9c4d2;font-size:15px}
+.lbbar button,.lbnav{min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+.lbbar button:hover,.lbnav:hover{background:var(--coral)}
+.lbimg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:0 12px 16px}
+.lbimg img{width:100%;max-height:76vh;object-fit:contain;border-radius:6px;background:#fff}
+.langs{display:grid;gap:12px;max-width:560px;margin-top:10px}
+.lang{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral)}
+footer{background:var(--sea);color:#fff}
+footer p{color:#d9e9f1}
+.note{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Farah Walha</b><a href="#experience">Experience</a><a href="#academic">Academic</a><a href="#international">International</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+<div>
+<div class="tag">Internal audit · IT governance · Project leadership</div>
+<h1>Farah Walha</h1>
+<p style="margin-top:16px">Final-year Master's student in Internal Audit and IT Audit &amp; Security at IHEC Sfax, with a Bachelor's in Accounting. I combine training in IT governance, risk and internal control with hands-on experience leading teams, coordinating international youth events and running Erasmus+ projects.</p>
+<p>Based in Sfax, Tunisia. Looking for an internship in IT governance, audit or an international organisation.</p>
+<div class="btns"><a class="btn main" href="mailto:farah.walha00@gmail.com">Contact me</a><a class="btn" href="#experience">See my experience</a></div>
+<div class="mail">farah.walha00@gmail.com</div>
+</div>
+<svg class="art" viewBox="0 0 520 440" role="img" aria-label="Illustration of an audit report under a magnifying glass, with checkmarks and a chart">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6d92"/><stop offset="1" stop-color="#0b4f6c"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f6fb" stop-opacity=".9"/><stop offset="1" stop-color="#9fd2e8" stop-opacity=".35"/></linearGradient>
+<clipPath id="lens"><circle cx="352" cy="232" r="78"/></clipPath></defs>
+<circle cx="270" cy="220" r="200" fill="url(#g1)"/>
+<circle cx="430" cy="80" r="34" fill="#ffc94a"/>
+<ellipse cx="250" cy="402" rx="190" ry="20" fill="#062f42" opacity=".55"/>
+<g transform="rotate(-6 230 230)">
+<rect x="118" y="70" width="230" height="310" rx="10" fill="#0a3d55"/>
+<rect x="108" y="60" width="230" height="310" rx="10" fill="#fff"/>
+<rect x="108" y="60" width="230" height="46" rx="10" fill="#ff5a4e"/>
+<rect x="108" y="90" width="230" height="16" fill="#ff5a4e"/>
+<text x="128" y="90" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#fff">Audit report</text>
+<g fill="#0b4f6c"><rect x="132" y="232" width="22" height="50" rx="3"/><rect x="164" y="210" width="22" height="72" rx="3"/><rect x="196" y="244" width="22" height="38" rx="3"/><rect x="228" y="190" width="22" height="92" rx="3" fill="#ff5a4e"/><rect x="260" y="222" width="22" height="60" rx="3"/></g>
+<rect x="128" y="286" width="190" height="2" fill="#c9dbe4"/>
+<g stroke="#c9dbe4" stroke-width="8" stroke-linecap="round"><path d="M160 130h140"/><path d="M160 158h120"/><path d="M160 186h60"/><path d="M132 312h170"/><path d="M132 336h130"/></g>
+<g fill="none" stroke="#1aa37a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M132 130l7 7 12-14"/><path d="M132 158l7 7 12-14"/></g>
+</g>
+<g clip-path="url(#lens)"><rect x="270" y="150" width="170" height="170" fill="#fff"/>
+<g transform="translate(-120 -150) scale(1.35)" opacity=".9"><g fill="#0b4f6c"><rect x="196" y="244" width="22" height="38" rx="3"/><rect x="228" y="190" width="22" height="92" rx="3" fill="#ff5a4e"/><rect x="260" y="222" width="22" height="60" rx="3"/></g></g>
+<rect x="270" y="150" width="170" height="170" fill="url(#g2)"/></g>
+<circle cx="352" cy="232" r="78" fill="none" stroke="#10212e" stroke-width="14"/>
+<circle cx="352" cy="232" r="70" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="70 400" transform="rotate(200 352 232)"/>
+<path d="M408 290l62 64" stroke="#10212e" stroke-width="24" stroke-linecap="round"/>
+<path d="M412 292l54 56" stroke="#3b5566" stroke-width="8" stroke-linecap="round"/>
+<g font-family="Source Sans 3,sans-serif" font-weight="600" font-size="15" fill="#fff">
+<rect x="22" y="120" width="104" height="34" rx="17" fill="#ff5a4e"/><text x="40" y="142">COSO I · II</text>
+<rect x="10" y="300" width="124" height="34" rx="17" fill="#0a3d55" stroke="#fff" stroke-opacity=".4"/><text x="26" y="322">IT governance</text>
+<rect x="388" y="138" width="118" height="34" rx="17" fill="#0a3d55" stroke="#fff" stroke-opacity=".4"/><text x="402" y="160">ISO 31000</text>
+</g>
+</svg>
+</div></header>
+
+<section class="stats band" aria-label="Key figures"><div class="wrap">
+<div class="stat"><b>90+</b><span>members led in AIESEC Talent Management</span></div>
+<div class="stat"><b>100+</b><span>youth delegates coordinated at LCOY Tunisia 2026</span></div>
+<div class="stat"><b>2,000+</b><span>young people reached internationally by FemRise campaigns</span></div>
+<div class="stat"><b>4</b><span>Erasmus+ and ESC programmes in Italy, Romania and Türkiye</span></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+<h2>Experience</h2>
+<p>Internships, leadership roles and projects, newest first. Filter by type.</p>
+<div class="chips" role="group" aria-label="Filter experience" id="chips"></div>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band alt" id="academic"><div class="wrap">
+<h2>Academic work</h2>
+<div class="two">
+<div class="card"><h3>Professional Master's in Internal Audit and IT Audit &amp; Security</h3>
+<p class="note">IHEC Sfax · EQF level 7 · in progress</p>
+<div class="mods" id="mods"></div></div>
+<div class="card"><h3>Bachelor's in Management Sciences, major in Accounting</h3>
+<p class="note">IHEC Sfax · EQF level 6 · 2022 – 2025</p>
+<p><b>Thesis:</b> Perceptions and practices of earnings management in Tunisian SMEs.</p>
+<p>The thesis looked at how managers and accountants in small and medium-sized Tunisian firms see and use earnings management, linking financial reporting quality with internal control and fraud risk.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="international"><div class="wrap">
+<h2>International experience</h2>
+<p>Erasmus+ training courses, youth exchanges and European Solidarity Corps volunteering, working in multicultural teams.</p>
+<div class="world" id="world"></div>
+</div></section>
+
+<section class="band alt" id="certificates"><div class="wrap">
+<div class="chead"><h2>Certificates</h2><span class="count" id="ccount"></span></div>
+<p>Training, leadership and international certificates. Select one to view it full size.</p>
+<div class="chips" role="group" aria-label="Filter certificates" id="cchips"></div>
+<div class="cgrid" id="cgrid"></div>
+<h3 style="margin-top:44px">Languages</h3>
+<div class="langs" id="langs"></div>
+</div></section>
+<dialog id="lb" aria-label="Certificate viewer">
+<div class="lbbar"><div><b id="lbt"></b><span id="lbi"></span></div><button type="button" id="lbx" aria-label="Close">✕</button></div>
+<div class="lbimg"><button type="button" class="lbnav" id="lbp" aria-label="Previous certificate">‹</button><img id="lbimg" alt=""><button type="button" class="lbnav" id="lbn" aria-label="Next certificate">›</button></div>
+</dialog>
+
+<footer class="band" id="contact"><div class="wrap">
+<h2>Let's talk</h2>
+<p>I'm open to internships in IT governance, internal audit and international organisations. Certificates and my full thesis are available on request.</p>
+<div class="btns"><a class="btn main" href="mailto:farah.walha00@gmail.com">Email me</a></div>
+<p class="mail" style="margin-top:12px">farah.walha00@gmail.com · Sfax, Tunisia</p>
+</div></footer>
+
+<script>
+{
+const K={audit:"Audit & finance",lead:"Leadership",event:"Events & projects",intl:"International"};
+const X=[
+{k:"event",w:"10/2026",t:"Logistics and Participant Management Coordinator",o:"LCOY Tunisia 2026 · UNFCCC / YOUNGO",b:["Coordinated registration, communication and logistics for youth delegates from all 24 governorates.","Managed protocol and logistics with the Ministry of Environment, UNICEF Tunisia and the Heinrich-Böll-Stiftung."],m:"100+ delegates"},
+{k:"intl",w:"07/2026 – 08/2026",t:"ESC volunteer, Youth Summer Fest 5th Edition",o:"European Solidarity Corps · Timis County Youth Foundation · Timișoara and Lugoj, Romania",b:["Supported the logistics team: set up venues, prepared materials and kept educational activities running smoothly.","Took part in workshops and helped deliver educational activities for young people."]},
+{k:"event",w:"05/2026 – present",t:"Digital Campaigns Lead, FemRise",o:"WeYouth Organization · Erasmus+",b:["Design and run online campaigns that challenge dominant media narratives on gender and help prevent gender-based violence.","Built impact-tracking tools and indicators to report results to partners."],m:"500+ reached locally · 2,000+ internationally"},
+{k:"event",w:"04/2026 – 07/2026",t:"Youth Exchange Manager, Youthopia",o:"Erasmus+ · climate change",b:["Managed the exchange end to end: venue, accommodation, catering, local transport, budget tracking and schedule.","Youth leader of the Tunisian group during the 10-day exchange in Sfax (29/06 – 08/07/2026), with participants from Tunisia, France and Italy.","Helped design the programme of SDG workshops, film debates and field visits, and ran daily reflection groups to evaluate learning."],m:"35 participants and youth leaders"},
+{k:"lead",w:"07/2024 – 03/2025",t:"Talent Coordinator, national project",o:"AIESEC in Tunisia",b:["Helped launch a national project mapping the member experience.","Designed tools and indicators to track, measure and improve member satisfaction."]},
+{k:"audit",w:"07/2024 – 09/2024",t:"Accounting Assistant Intern",o:"SNS Industry Company · Sfax",b:["Month-end and year-end closing: reconciliations, journal entries and data reliability checks.","Prepared internal financial reports and financial statements for management."]},
+{k:"lead",w:"02/2024 – 01/2025",t:"Local Committee Vice-President, Talent Management and Membership Experience",o:"AIESEC Sfax",b:["Led recruitment, onboarding, training and development for the department.","Facilitated sessions and managed the agendas of 2 national and international conferences."],m:"90+ members"},
+{k:"audit",w:"08/2023 – 09/2023",t:"Accounting Assistant Intern",o:"Yessine Masmoudi Consulting Firm · Sfax",b:["Helped prepare periodic tax and social security returns.","Followed accounting procedures, deadlines and confidentiality standards."]},
+{k:"lead",w:"02/2023 – 01/2024",t:"Team Leader, Customer Experience, and International Relations Manager",o:"AIESEC Sfax · Incoming Global Volunteer",b:["Supervised a project team against objectives, deadlines and quality standards.","Coordinated volunteer placements across projects, teams and stakeholders, and managed relations with international volunteers."]},
+{k:"lead",w:"Term 2022 – 2023",t:"Member, Customer Experience",o:"AIESEC Sfax · Incoming Global Volunteer",b:["Supported international volunteers' experience; recognised by the local committee for leadership potential."]},
+{k:"event",w:"09/2022 – 09/2023",t:"Project Management Team Member, Vitadood",o:"Enactus Sfax",b:["Helped launch an organic fertiliser and protein source made from mealworms (SDG 2 and SDG 12).","Coordinated with farmers, students, volunteers and local stakeholders."]}
+];
+const W=[
+{c:"Romania",d:"07/2026 – 08/2026",p:"European Solidarity Corps volunteer at Youth Summer Fest in Timișoara and Lugoj, in the logistics team."},
+{c:"Türkiye",d:"03/2026",p:"Erasmus+ youth exchange “Digitopia: Green Code” in Ankara on e-waste and digital footprint, with participants from six countries: e-waste art labs, Green Code workshops, podcasts and videos."},
+{c:"Romania",d:"02/2026",p:"Erasmus+ training course “Act for Human Rights!” in Bușteni: Legislative Theatre and building advocacy campaigns against discrimination and harassment."},
+{c:"Italy",d:"11/2025",p:"FAIR training course with GIOSEF Torino, in Alpignano: capacity building for youth workers in the Euro-Mediterranean region, as WeYouth delegate."}
+];
+const CK={ai:"Digital & AI",lead:"Leadership",intl:"International",train:"Training"};
+const D=[
+{s:"cert-gomycode-genai.png",k:"ai",t:"Generative AI for Professionals",i:"GoMyCode · state-approved training centre",d:"10/2026"},
+{s:"",k:"ai",t:"Cybersecurity and Ethical Hacking Bootcamp",i:"Scholarship from the Danish Arab Partnership Programme (DAPP)",d:"In progress"},
+{s:"cert-aiesec-vp.png",k:"lead",t:"Vice-President, Talent Management and Membership Experience",i:"AIESEC Sfax",d:"2024 – 2025"},
+{s:"cert-aiesec-teamleader.png",k:"lead",t:"Team Leader, Customer Experience, and International Relations Manager",i:"AIESEC Sfax · Incoming Global Volunteer",d:"2023 – 2024"},
+{s:"cert-esc-youth-summer-fest.png",k:"intl",t:"Volunteer, Youth Summer Fest 5th Edition",i:"European Solidarity Corps · Timis County Youth Foundation, Romania",d:"07/2026 – 08/2026"},
+{s:"cert-fair-giosef.png",k:"intl",t:"FAIR training course",i:"GIOSEF Torino · co-funded by the European Union",d:"11/2025"},
+{s:"cert-we-are-international.jpg",k:"intl",t:"“We Are International” seminar",i:"OCEANS Network · Erasmus+ Tunisia, Monastir",d:"12/2025"},
+{s:"cert-dco-digital-safety.jpg",k:"train",t:"Digital Safety and Prevention of Violence against Women and Girls",i:"Digital Citizenship (DCO), Sfax",d:"12/2025"},
+{s:"cert-hints-digital.png",k:"ai",t:"Digital Training, 40 hours",i:"HINTS project · co-funded by the European Union",d:"09/2025"},
+{s:"cert-hints-green-education.png",k:"train",t:"Green Education for Sustainable Practices and Lifestyles",i:"HINTS project · co-funded by the European Union",d:"09/2025"},
+{s:"",k:"train",t:"Principles in Green Industries",i:"HINTS project · co-funded by the European Union",d:"09/2025"},
+{s:"",k:"train",t:"Methods and Innovative Technologies for Transition to a Green Industry",i:"HINTS project · co-funded by the European Union",d:"2025"},
+{s:"cert-anna-lindh-y4jf.jpg",k:"train",t:"Youth for a Just Future: Just Transition training",i:"Anna Lindh Foundation · Young Civil Society Leadership Programme",d:"08/2025"},
+{s:"",k:"train",t:"PRINCE2 Foundation and Practitioner",i:"Master's coursework, IHEC Sfax",d:"In progress"}
+];
+const M=["IT Governance I & II","IS Risk Management","Business Continuity","IS Audit Standards","Internal Audit & Reporting","COSO I & II","ISO 31000","Fraud & Detection","Corporate Governance","Business Intelligence","Data Protection","Cybersecurity","Quality Audit"];
+const L=[["Arabic","Native",100],["English","B2–C1",80],["French","B1",50],["Turkish","A1",15]];
+const $=i=>document.getElementById(i);
+const tl=$("tl"),chips=$("chips");
+let f="all";
+const draw=()=>{tl.innerHTML=X.filter(x=>f==="all"||x.k===f).map(x=>`<li data-k="${x.k}"><div class="when">${x.w} · ${K[x.k]}</div><h3>${x.t}</h3><div class="org">${x.o}</div><ul>${x.b.map(s=>`<li style="padding:0;list-style:disc">${s}</li>`).join("")}</ul>${x.m?`<span class="kpi">${x.m}</span>`:""}</li>`).join("");
+chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));};
+chips.innerHTML=[["all","All"],...Object.entries(K)].map(([v,n])=>`<button type="button" id="f-${v}" data-f="${v}" aria-pressed="false">${n}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){f=b.dataset.f;draw();}});
+draw();
+$("mods").innerHTML=M.map(m=>`<span>${m}</span>`).join("");
+$("world").innerHTML=W.map(w=>`<div class="trip"><div class="d">${w.d}</div><div class="c">${w.c}</div><p>${w.p}</p></div>`).join("");
+const seal=`<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="30" r="20" fill="none" stroke="#ff5a4e" stroke-width="5"/><circle cx="36" cy="30" r="11" fill="#ff5a4e" opacity=".25"/><path d="M26 46l-6 20 10-5 6 9 4-20M46 46l6 20-10-5-6 9" fill="#0b4f6c" opacity=".85"/></svg>`;
+const cgrid=$("cgrid"),cchips=$("cchips"),lb=$("lb");
+let cf="all",shown=[],cur=0;
+const cdraw=()=>{const list=D.filter(x=>cf==="all"||x.k===cf);shown=list.filter(x=>x.s);
+cgrid.innerHTML=list.map(x=>`<button type="button" class="cc" ${x.s?`data-s="${x.s}"`:"disabled"}><div class="frame${x.s?"":" ph"}"><span class="badge">${CK[x.k]}</span>${x.s?`<img src="${x.s}" alt="Certificate: ${x.t}" loading="lazy">`:`${seal}<span class="st">${x.d==="In progress"?"In progress":"Available on request"}</span>`}</div><div class="meta"><span class="d">${x.d}</span><b>${x.t}</b><span class="i">${x.i}</span></div></button>`).join("");
+$("ccount").textContent=list.length;
+cchips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===cf));};
+cchips.innerHTML=[["all","All"],...Object.entries(CK)].map(([v,n])=>`<button type="button" id="cf-${v}" data-f="${v}" aria-pressed="false">${n}</button>`).join("");
+cchips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cf=b.dataset.f;cdraw();}});
+const show=i=>{cur=(i+shown.length)%shown.length;const x=shown[cur];$("lbimg").src=x.s;$("lbimg").alt="Certificate: "+x.t;$("lbt").textContent=x.t;$("lbi").textContent=x.i+" · "+x.d;};
+cgrid.addEventListener("click",e=>{const b=e.target.closest("button.cc");if(!b||!b.dataset.s)return;show(shown.findIndex(x=>x.s===b.dataset.s));try{lb.showModal();}catch(err){lb.setAttribute("open","");}});
+$("lbx").addEventListener("click",()=>lb.close());
+$("lbp").addEventListener("click",()=>show(cur-1));
+$("lbn").addEventListener("click",()=>show(cur+1));
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close();});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+cdraw();
+$("langs").innerHTML=L.map(([n,l,p])=>`<div class="lang"><b>${n}</b><div class="bar"><i style="width:${p}%"></i></div><span class="note">${l}</span></div>`).join("");
+addEventListener("claude:export",e=>e.detail.setRows("#tl",X.map(x=>({Dates:x.w,Type:K[x.k],Role:x.t,Organisation:x.o,Details:x.b.join(" "),Result:x.m||""}))));
+}
+</script>
+</body>
+</html>
